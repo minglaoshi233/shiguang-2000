@@ -28,7 +28,7 @@
   };
   all('.share').forEach(button=>button.addEventListener('click',share));
   all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-  all('[data-open]').forEach(b=>b.onclick=()=>$('#'+b.dataset.open).showModal());
+  all('[data-open]').forEach(b=>b.onclick=()=>{const d=$('#'+b.dataset.open);d.showModal();const a=d.querySelector('[aria-current]');if(a)d.scrollTop=Math.max(0,a.offsetTop-(d.clientHeight-a.offsetHeight)/2)});
   all('dialog').forEach(d=>d.addEventListener('click',e=>{
     if(e.target!==d)return;
     const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()
@@ -36,7 +36,7 @@
   if(!num){
    function resume(){
     const n=+get('last');
-    if(n>=1&&n<=6){$('#begin').href='/shiguang-2000/'+n+'/#continue';$('#begin').textContent='继续阅读 · 第'+'一二三四五六'[n-1]+'章'}
+    if(Number.isInteger(n)&&n>=1&&n<=document.querySelectorAll('.entries a').length){$('#begin').href='/shiguang-2000/'+n+'/#continue';$('#begin').textContent='继续阅读 · 第'+document.querySelector('.entries a[href="/shiguang-2000/'+n+'/"] span').textContent.slice(1,-1)+'章'}
    }
    resume();addEventListener('pageshow',resume);
    $('#order').onclick=()=>{

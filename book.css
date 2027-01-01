@@ -127,3 +127,7 @@ footer{font-size:.78rem;padding-top:28px}
 }
 @media(max-width:365px){.entries a{gap:.5em}.entries a small{display:none}.row>div{gap:4px}.row button{font-size:.84rem}.logo{font-size:.81rem}.controls{gap:0}.chapter-head .meta{font-size:.75rem}}
 @media print{header,.chapters,.bottom,footer,dialog{display:none}.sheet{border:0;max-width:none;padding:0}}
+
+#menu{overflow-y:auto;scroll-padding-top:64px;padding-top:0}#menu .bar{position:sticky;top:0;background:var(--paper);z-index:1;padding-top:12px}
+.entries a b{overflow-wrap:anywhere;min-width:0}
+@media(max-width:520px){.entries a small{display:none}.entries a span{font-size:.84rem}.entries a{gap:.63em}.chapter-head h1 span{display:block;font-size:1rem;margin-bottom:.6rem;color:var(--accent)}}
